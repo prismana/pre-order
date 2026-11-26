@@ -1,0 +1,30 @@
+{
+  "name": "open-pre-order",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "build": "bun build src/index.ts --target bun --outdir dist --minify",
+    "start:prod": "bun run dist/index.js",
+    "migrate": "bun run src/db/migrate.ts",
+    "seed": "bun run src/seed.ts",
+    "test": "bun test",
+    "typecheck": "bun check",
+    "db:generate": "drizzle-kit generate",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.22",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "drizzle-kit": "^0.31.11"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}

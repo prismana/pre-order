@@ -1,0 +1,76 @@
+[x-cloak] {
+  display: none !important;
+}
+
+html {
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgb(79 70 229 / 0.18);
+}
+
+:focus-visible {
+  outline: 2px solid rgb(79 70 229);
+  outline-offset: 2px;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* HTMX: dim the control being updated. */
+.htmx-request select,
+.htmx-request button[type="submit"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Thin scrollbars for the admin table and item editors. */
+.overflow-x-auto::-webkit-scrollbar,
+textarea::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb,
+textarea::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background-clip: content-box;
+  background-color: rgb(148 163 184 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  header,
+  aside,
+  form,
+  .no-print {
+    display: none !important;
+  }
+}
